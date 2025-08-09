@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Gambling Detector",
+  "version": "1.0",
+  "description": "Detects and highlights gambling-related comments on YouTube.",
+  "permissions": ["tabs", "scripting"],
+  "host_permissions": ["https://www.youtube.com/*"],
+  "action": {
+    "default_popup": "popup/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content-script.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
